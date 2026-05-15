@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat App</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons (아이콘 라이브러리) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* 스크롤바 디자인 숨기기 또는 슬림하게 */
+        .chat-scroll::-webkit-scrollbar { width: 4px; }
+        .chat-scroll::-webkit-scrollbar-thumb { background-color: #e5e7eb; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <div class="flex flex-col h-screen max-w-2xl mx-auto bg-white shadow-2xl">
+        
+        <!-- 헤더 -->
+        <header class="flex items-center justify-between px-6 py-4 border-b bg-white sticky top-0">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-indigo-600 rounded-lg text-white">
+                    <i data-lucide="bot"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-gray-800">Gemini AI Assistant</h1>
+                    <p class="text-xs text-green-500 flex items-center gap-1">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span> Online
+                    </p>
+                </div>
+            </div>
+            <button class="text-gray-400 hover:text-gray-600">
+                <i data-lucide="settings"></i>
+            </button>
+        </header>
+
+        <!-- 채팅 메시지 영역 -->
+        <main id="chat-container" class="chat-scroll flex-1 overflow-y-auto p-6 space-y-6 bg-slate-50">
+            <!-- AI 초기 메시지 예시 -->
+            <div class="flex justify-start">
+                <div class="flex max-w-[85%] gap-3">
+                    <div class="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 flex-shrink-0">
+                        <i data-lucide="bot" size="18"></i>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl rounded-tl-none shadow-sm border border-gray-100 text-gray-700">
+                        안녕하세요! 무엇을 도와드릴까요? 질문을 입력해 주세요.
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 입력창 영역 -->
+        <footer class="p-4 bg-white border-t">
+            <div class="relative flex items-center">
+                <input 
+                    type="text" 
+                    id="user-input"
+                    class="w-full pl-4 pr-12 py-3 bg-gray-100 border-none rounded-2xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                    placeholder="메시지를 입력하세요..."
+                >
+                <button 
+                    id="send-btn"
+                    class="absolute right-2 p-2 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors"
+                >
+                    <i data-lucide="send" size="20"></i>
+                </button>
+            </div>
+            <p class="text-[10px] text-center text-gray-400 mt-2">AI는 실수를 할 수 있습니다. 중요한 정보는 확인이 필요합니다.</p>
+        </footer>
+    </div>
+
+    <!-- 외부 스크립트 연결 -->
+    <script src="chat.js"></script>
+    <script>
+        // 아이콘 초기화
+        lucide.createIcons();
+    </script>
+</body>
+</html>
